@@ -1,0 +1,72 @@
+backend:
+  name: turbo-github
+  turbo_site_id: COLE_AQUI_O_SITE_ID_DO_DECAP_TURBO
+  branch: preparacao-publicacao
+
+publish_mode: editorial_workflow
+media_folder: "src/assets/uploads"
+public_folder: "/assets/uploads"
+locale: "pt"
+slug:
+  encoding: "ascii"
+  clean_accents: true
+  sanitize_replacement: "-"
+
+collections:
+  - name: "artigos"
+    label: "Artigos"
+    label_singular: "Artigo"
+    folder: "src/_posts"
+    create: true
+    delete: false
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} · {{category}}"
+    sortable_fields: ["date", "title", "category"]
+    fields:
+      - label: "Título do artigo"
+        name: "title"
+        widget: "string"
+        hint: "Use um título claro, que explique o assunto."
+      - label: "Resumo"
+        name: "description"
+        widget: "text"
+        hint: "Uma apresentação curta que aparecerá na biblioteca e na página inicial."
+      - label: "Área do Direito"
+        name: "category"
+        widget: "select"
+        options: ["Previdenciário", "Consumidor", "Família"]
+      - label: "Data"
+        name: "date"
+        widget: "datetime"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        picker_utc: true
+      - label: "Imagem de capa"
+        name: "thumbnail"
+        widget: "image"
+        required: false
+        choose_url: false
+      - label: "Conteúdo do artigo"
+        name: "body"
+        widget: "richtext"
+        modes: ["rich_text"]
+        default: |
+          ## Entenda o assunto
+
+          Apresente o tema em linguagem clara e explique os conceitos essenciais.
+
+          ## O que diz a legislação?
+
+          Explique as regras aplicáveis e indique eventuais exceções.
+
+          ## Quando uma orientação individualizada pode ajudar?
+
+          Explique em quais situações a análise dos fatos e documentos pode fazer diferença, sem sugerir que toda pessoa precisa contratar um profissional.
+
+          ## Fontes oficiais para consulta
+
+          - [Nome da fonte](https://exemplo.gov.br)
+        buttons: ["bold", "italic", "link", "heading-two", "heading-three", "bulleted-list", "numbered-list", "quote"]
+        hint: "Escreva em linguagem acessível. Inclua a seção de orientação individualizada e as fontes oficiais ao final."
