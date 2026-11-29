@@ -1,6 +1,6 @@
 backend:
   name: turbo-github
-  turbo_site_id: COLE_AQUI_O_SITE_ID_DO_DECAP_TURBO
+  turbo_site_id: 646132d0-fd4d-42e7-8780-27404c3edd6f
   branch: preparacao-publicacao
 
 publish_mode: editorial_workflow
