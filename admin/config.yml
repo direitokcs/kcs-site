@@ -50,8 +50,8 @@ collections:
         choose_url: false
       - label: "Conteúdo do artigo"
         name: "body"
-        widget: "richtext"
-        modes: ["rich_text"]
+        widget: "markdown"
+        modes: ["rich_text", "raw"]
         default: |
           ## Entenda o assunto
 
