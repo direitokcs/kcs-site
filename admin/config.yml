@@ -7,6 +7,8 @@ publish_mode: editorial_workflow
 media_folder: "src/assets/uploads"
 public_folder: "/assets/uploads"
 locale: "pt"
+site_url: "https://kayllanecruz.com.br"
+display_url: "https://kayllanecruz.com.br"
 slug:
   encoding: "ascii"
   clean_accents: true
@@ -20,6 +22,7 @@ collections:
     create: true
     delete: false
     slug: "{{slug}}"
+    preview_path: "blog/{{slug}}/"
     extension: "md"
     format: "frontmatter"
     summary: "{{title}} · {{category}}"
@@ -32,7 +35,7 @@ collections:
       - label: "Resumo"
         name: "description"
         widget: "text"
-        hint: "Uma apresentação curta que aparecerá na biblioteca e na página inicial."
+        hint: "Uma apresentação curta que aparecerá na biblioteca, na página inicial e no Google."
       - label: "Área do Direito"
         name: "category"
         widget: "select"
@@ -70,3 +73,39 @@ collections:
           - [Nome da fonte](https://exemplo.gov.br)
         buttons: ["bold", "italic", "link", "heading-two", "heading-three", "bulleted-list", "numbered-list", "quote"]
         hint: "Escreva em linguagem acessível. Inclua a seção de orientação individualizada e as fontes oficiais ao final."
+
+  - name: "configuracoes"
+    label: "Configurações do site"
+    editor:
+      preview: false
+    files:
+      - name: "site"
+        label: "Dados, contatos e página Sobre"
+        file: "src/_data/site.json"
+        format: "json"
+        fields:
+          - { label: "Nome", name: "nome", widget: "string" }
+          - { label: "Sigla da marca", name: "marca", widget: "string" }
+          - { label: "Título do site (aparece no Google e na aba)", name: "titulo_site", widget: "string" }
+          - { label: "Endereço do site", name: "url", widget: "string" }
+          - { label: "Descrição do site (Google)", name: "descricao", widget: "text" }
+          - { label: "OAB (ex.: SP 123.456)", name: "oab", widget: "string", required: false, hint: "Deixe em branco até ter o número; ele aparece no rodapé, na página Sobre e nos artigos." }
+          - { label: "WhatsApp com DDI e DDD (ex.: 5511999998888)", name: "whatsapp", widget: "string", required: false }
+          - { label: "E-mail", name: "email", widget: "string", required: false }
+          - { label: "Cidade/UF", name: "cidade", widget: "string", required: false }
+          - { label: "Forma de atendimento (ex.: presencial e online)", name: "atendimento", widget: "string", required: false }
+          - { label: "Instagram (link completo)", name: "instagram", widget: "string", required: false }
+          - { label: "LinkedIn (link completo)", name: "linkedin", widget: "string", required: false }
+          - { label: "Logo", name: "logo", widget: "image", choose_url: false }
+          - { label: "Foto", name: "foto", widget: "image", choose_url: false }
+          - { label: "Frase principal da página inicial", name: "chamada_inicio", widget: "string" }
+          - { label: "Texto de apoio da página inicial", name: "subchamada_inicio", widget: "text" }
+          - { label: "Texto da página Sobre", name: "sobre", widget: "markdown", buttons: ["bold", "italic", "link", "bulleted-list"] }
+          - label: "Áreas"
+            name: "areas"
+            widget: "list"
+            allow_add: false
+            hint: "Os nomes precisam ser iguais às opções de 'Área do Direito' dos artigos."
+            fields:
+              - { label: "Nome", name: "nome", widget: "string" }
+              - { label: "Descrição", name: "texto", widget: "text" }

@@ -1,0 +1,15 @@
+{
+  "name": "kcs-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site e blog KCS | Kayllane Cruz",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "marked": "^18.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
