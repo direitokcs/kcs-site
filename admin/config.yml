@@ -97,6 +97,7 @@ collections:
           - { label: "Instagram (link completo)", name: "instagram", widget: "string", required: false }
           - { label: "LinkedIn (link completo)", name: "linkedin", widget: "string", required: false }
           - { label: "Logo", name: "logo", widget: "image", choose_url: false }
+          - { label: "Logo (versão para o tema escuro)", name: "logo_claro", widget: "image", choose_url: false, required: false }
           - { label: "Foto", name: "foto", widget: "image", choose_url: false }
           - { label: "Foto da página Sobre", name: "foto_sobre", widget: "image", choose_url: false, required: false }
           - { label: "Foto pequena (assinatura dos artigos)", name: "avatar", widget: "image", choose_url: false, required: false }

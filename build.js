@@ -146,6 +146,7 @@ function layout({ title, description, pathName, body, type = 'website', image, e
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('tema');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.titulo_site)}" href="/feed.xml">
 ${extraHead}
@@ -155,12 +156,19 @@ ${extraHead}
 <header class="topo">
   <div class="container topo__inner">
     <a class="marca" href="/" aria-label="${esc(site.titulo_site)} - página inicial">
-      <img src="${esc(site.logo)}" alt="KCS" width="52" height="46">
+      <img class="logo-claro" src="${esc(site.logo)}" alt="KCS" width="52" height="46">
+      <img class="logo-escuro" src="${esc(site.logo_claro || site.logo)}" alt="KCS" width="52" height="46">
       <span class="marca__nome">${esc(site.nome)}</span>
     </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="topo__acoes">
+      <button class="tema-btn" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro / escuro">
+        <svg class="ico-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        <svg class="ico-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
     <nav id="menu" class="menu" aria-label="Menu principal">${nav}
       <a class="btn btn--pequeno" href="${esc(whatsLink('Olá, Kayllane! Vim pelo site e gostaria de conversar.'))}"${site.whatsapp ? ' target="_blank" rel="noopener"' : ''}>Fale comigo</a>
     </nav>
@@ -194,7 +202,7 @@ ${body}
       <ul>
         ${site.whatsapp ? `<li><a href="${esc(whatsLink('Olá, Kayllane! Vim pelo site.'))}" target="_blank" rel="noopener">WhatsApp</a></li>` : ''}
         ${site.email ? `<li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>` : ''}
-        ${site.instagram ? `<li><a href="${esc(site.instagram)}" target="_blank" rel="noopener">Instagram</a></li>` : ''}
+        ${site.instagram ? `<li><a class="redes-icone" href="${esc(site.instagram)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg> @${esc(site.instagram.replace(/\/$/, '').split('/').pop())}</a></li>` : ''}
         ${site.linkedin ? `<li><a href="${esc(site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>` : ''}
         <li><a href="/contato/">Página de contato</a></li>
       </ul>
@@ -265,7 +273,7 @@ const jsonLdSite = site.oab ? {
   name: site.titulo_site,
   url: site.url,
   description: site.descricao,
-  author: { '@type': 'Person', name: site.nome, image: site.url + site.foto },
+  author: { '@type': 'Person', name: site.nome, image: site.url + site.foto, ...(site.instagram ? { sameAs: [site.instagram] } : {}) },
 };
 
 // Início
@@ -353,6 +361,7 @@ write('sobre/index.html', layout({
   <div class="container sobre">
     <img class="sobre__foto" src="${esc(site.foto_sobre || site.foto)}" alt="Foto de ${esc(site.nome)}" width="400" height="500">
     <div class="texto">${marked.parse(site.sobre || '')}
+      ${site.instagram ? `<p><a class="redes-icone" href="${esc(site.instagram)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg> Siga no Instagram</a></p>` : ''}
       <h2>Áreas de interesse</h2>
       <ul>${categorias.map((c) => `<li><strong>${esc(c.nome)}:</strong> ${esc(c.texto)}</li>`).join('')}</ul>
     </div>
@@ -480,7 +489,7 @@ write('contato/index.html', layout({
     </a>` : ''}
     ${site.instagram ? `
     <a class="contato-card" href="${esc(site.instagram)}" target="_blank" rel="noopener">
-      <h2>Instagram</h2><p>Acompanhe os conteúdos também por lá.</p><span class="link-seta">Ver perfil →</span>
+      <h2>Instagram</h2><p>@${esc(site.instagram.replace(/\/$/, '').split('/').pop())}: acompanhe os conteúdos também por lá.</p><span class="link-seta">Ver perfil →</span>
     </a>` : ''}
     ${!site.whatsapp && !site.email ? '<p class="vazio">Os canais de contato serão publicados em breve.</p>' : ''}
   </div>

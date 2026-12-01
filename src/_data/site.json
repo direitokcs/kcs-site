@@ -9,7 +9,7 @@
   "email": "contatokcsdireito@gmail.com",
   "cidade": "Maricá/RJ",
   "atendimento": "Atendimento em todo o Brasil",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/kayllanecruzsilva/",
   "linkedin": "",
   "logo": "/assets/img/logo-kcs.png",
   "foto": "/assets/img/kayllane-cruz.jpg",
@@ -31,5 +31,6 @@
       "nome": "Família",
       "texto": "Pensão alimentícia, guarda, convivência, divórcio e outras questões familiares."
     }
-  ]
+  ],
+  "logo_claro": "/assets/img/logo-kcs-claro.png"
 }
