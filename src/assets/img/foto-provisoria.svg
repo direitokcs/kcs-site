@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Foto em breve">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe6dc"/><stop offset="1" stop-color="#e2d3c3"/></linearGradient></defs>
-  <rect width="400" height="500" fill="url(#g)"/>
-  <circle cx="200" cy="190" r="70" fill="#d4c1ad"/>
-  <path d="M70 500c0-90 58-160 130-160s130 70 130 160z" fill="#d4c1ad"/>
-  <text x="200" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#7a7074">foto em breve</text>
-</svg>

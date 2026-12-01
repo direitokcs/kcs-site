@@ -140,7 +140,9 @@ function layout({ title, description, pathName, body, type = 'website', image, e
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:image" content="${esc(ogImage)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#95585f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -153,8 +155,8 @@ ${extraHead}
 <header class="topo">
   <div class="container topo__inner">
     <a class="marca" href="/" aria-label="${esc(site.titulo_site)} - página inicial">
-      <img src="${esc(site.logo)}" alt="" width="44" height="44">
-      <span><strong>${esc(site.marca)}</strong> <span class="marca__nome">${esc(site.nome)}</span></span>
+      <img src="${esc(site.logo)}" alt="KCS" width="52" height="46">
+      <span class="marca__nome">${esc(site.nome)}</span>
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
       <span></span><span></span><span></span>
@@ -170,9 +172,9 @@ ${body}
 <footer class="rodape">
   <div class="container rodape__grid">
     <div>
-      <p class="rodape__marca"><img src="${esc(site.logo)}" alt="" width="36" height="36"> ${esc(site.titulo_site)}</p>
-      <p>${assinatura()}</p>
-      ${site.cidade ? `<p>${esc(site.cidade)}${site.atendimento ? ` · ${esc(site.atendimento)}` : ''}</p>` : ''}
+      <p class="rodape__marca"><img src="${esc(site.logo)}" alt="" width="50" height="44"> ${esc(site.nome)}</p>
+      ${site.oab ? `<p>${assinatura()}</p>` : ''}
+      ${site.cidade ? `<p>${esc(site.cidade)}${site.atendimento && site.oab ? ` · ${esc(site.atendimento)}` : ''}</p>` : ''}
     </div>
     <div>
       <p class="rodape__titulo">Navegação</p>
@@ -230,14 +232,16 @@ const filtros = (ativo) => `
   ${categorias.map((c) => `<a href="/blog/categoria/${c.slug}/"${ativo === c.slug ? ' aria-current="page"' : ''}>${esc(c.nome)}</a>`).join('')}
 </nav>`;
 
-const chamadaContato = (titulo = 'Ficou com alguma dúvida?') => `
+// Enquanto não houver número da OAB, a chamada convida a mandar dúvidas e sugestões
+// de tema (sem oferecer atendimento jurídico). Com a OAB preenchida, vira convite de contato.
+const chamadaContato = (titulo) => `
 <section class="chamada">
   <div class="container chamada__inner">
     <div>
-      <h2>${titulo}</h2>
-      <p>Cada situação tem particularidades. Se quiser conversar sobre o seu caso, entre em contato.</p>
+      <h2>${site.oab ? (titulo || 'Ficou com alguma dúvida?') : 'Tem uma dúvida ou sugestão de tema?'}</h2>
+      <p>${site.oab ? 'Cada situação tem particularidades. Se quiser conversar sobre o seu caso, entre em contato.' : 'Mande sua mensagem: as perguntas dos leitores ajudam a escolher os próximos artigos do blog.'}</p>
     </div>
-    <a class="btn btn--claro" href="${esc(whatsLink('Olá, Kayllane! Vim pelo site e gostaria de conversar.'))}"${site.whatsapp ? ' target="_blank" rel="noopener"' : ''}>Entrar em contato</a>
+    <a class="btn btn--claro" href="${esc(whatsLink('Olá, Kayllane! Vim pelo site e gostaria de conversar.'))}"${site.whatsapp ? ' target="_blank" rel="noopener"' : ''}>${site.oab ? 'Entrar em contato' : 'Enviar mensagem'}</a>
   </div>
 </section>`;
 
@@ -245,7 +249,7 @@ const chamadaContato = (titulo = 'Ficou com alguma dúvida?') => `
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
-const jsonLdSite = {
+const jsonLdSite = site.oab ? {
   '@context': 'https://schema.org',
   '@type': 'LegalService',
   name: site.titulo_site,
@@ -255,6 +259,13 @@ const jsonLdSite = {
   ...(site.email ? { email: site.email } : {}),
   ...(site.cidade ? { areaServed: site.cidade } : {}),
   founder: { '@type': 'Person', name: site.nome },
+} : {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.titulo_site,
+  url: site.url,
+  description: site.descricao,
+  author: { '@type': 'Person', name: site.nome, image: site.url + site.foto },
 };
 
 // Início
@@ -310,7 +321,7 @@ write('index.html', layout({
 
 <section class="secao">
   <div class="container sobre-resumo">
-    <img src="${esc(site.foto)}" alt="" width="220" height="275" loading="lazy">
+    <img src="${esc(site.foto_sobre || site.foto)}" alt="" width="220" height="275" loading="lazy">
     <div>
       <p class="sobretitulo">Sobre</p>
       <h2>Prazer, ${esc(site.nome.split(' ')[0])}</h2>
@@ -340,7 +351,7 @@ write('sobre/index.html', layout({
 </section>
 <section class="secao">
   <div class="container sobre">
-    <img class="sobre__foto" src="${esc(site.foto)}" alt="Foto de ${esc(site.nome)}" width="400" height="500">
+    <img class="sobre__foto" src="${esc(site.foto_sobre || site.foto)}" alt="Foto de ${esc(site.nome)}" width="400" height="500">
     <div class="texto">${marked.parse(site.sobre || '')}
       <h2>Áreas de interesse</h2>
       <ul>${categorias.map((c) => `<li><strong>${esc(c.nome)}:</strong> ${esc(c.texto)}</li>`).join('')}</ul>
@@ -429,7 +440,7 @@ for (const p of posts) {
     ${p.html}
     <aside class="aviso">Este conteúdo tem caráter informativo e reflete a legislação e as orientações oficiais na data da publicação. Cada caso deve ser analisado individualmente.</aside>
     <div class="autora">
-      <img src="${esc(site.foto)}" alt="" width="72" height="72" loading="lazy">
+      <img src="${esc(site.avatar || site.foto)}" alt="" width="72" height="72" loading="lazy">
       <div>
         <p class="autora__nome">${assinatura()}</p>
         <p>Escreve sobre Direito Previdenciário, do Consumidor e de Família. <a href="/sobre/">Saiba mais</a>.</p>
@@ -474,7 +485,7 @@ write('contato/index.html', layout({
     ${!site.whatsapp && !site.email ? '<p class="vazio">Os canais de contato serão publicados em breve.</p>' : ''}
   </div>
   <div class="container">
-    <p class="nota">${site.cidade ? `Atendimento: ${esc(site.cidade)}${site.atendimento ? ` · ${esc(site.atendimento)}` : ''}. ` : ''}Por favor, não envie documentos ou dados sensíveis na primeira mensagem.</p>
+    <p class="nota">${site.cidade ? `${esc(site.cidade)}${site.atendimento && site.oab ? ` · ${esc(site.atendimento)}` : ''}. ` : ''}Por favor, não envie documentos ou dados sensíveis na primeira mensagem.</p>
   </div>
 </section>
 `,

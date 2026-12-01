@@ -98,6 +98,8 @@ collections:
           - { label: "LinkedIn (link completo)", name: "linkedin", widget: "string", required: false }
           - { label: "Logo", name: "logo", widget: "image", choose_url: false }
           - { label: "Foto", name: "foto", widget: "image", choose_url: false }
+          - { label: "Foto da página Sobre", name: "foto_sobre", widget: "image", choose_url: false, required: false }
+          - { label: "Foto pequena (assinatura dos artigos)", name: "avatar", widget: "image", choose_url: false, required: false }
           - { label: "Frase principal da página inicial", name: "chamada_inicio", widget: "string" }
           - { label: "Texto de apoio da página inicial", name: "subchamada_inicio", widget: "text" }
           - { label: "Texto da página Sobre", name: "sobre", widget: "markdown", buttons: ["bold", "italic", "link", "bulleted-list"] }

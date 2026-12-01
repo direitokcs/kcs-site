@@ -1,18 +1,18 @@
 /* KCS | Kayllane Cruz — estilos do site
    As cores ficam nas variáveis abaixo: para ajustar à logo, basta trocar aqui. */
 :root {
-  --tinta: #2a2326;
-  --texto: #4a4246;
-  --suave: #7a7074;
-  --vinho: #6e2a3a;
-  --vinho-escuro: #521d2a;
-  --dourado: #b08d57;
-  --areia: #f7f2ec;
-  --areia-2: #efe6dc;
-  --branco: #fffdfb;
-  --linha: #e4d9cd;
+  --tinta: #231f20;
+  --texto: #463f41;
+  --suave: #76696c;
+  --vinho: #95585f;        /* rosa queimado (destaques) */
+  --vinho-escuro: #74434a; /* rosa queimado escuro (hover e faixas) */
+  --dourado: #c49a3c;      /* dourado da logo */
+  --areia: #f8f2ee;
+  --areia-2: #f1e3de;
+  --branco: #fffdfc;
+  --linha: #eadcd6;
   --raio: 14px;
-  --sombra: 0 10px 30px rgba(42, 35, 38, .08);
+  --sombra: 0 10px 30px rgba(35, 31, 32, .08);
   --serifa: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -53,9 +53,9 @@ p { margin: 0 0 1em; }
 /* topo */
 .topo { position: sticky; top: 0; z-index: 50; background: rgba(255, 253, 251, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linha); }
 .topo__inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: 1rem; }
-.marca { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--tinta); font-family: var(--serifa); font-size: 1.35rem; }
-.marca strong { color: var(--vinho); letter-spacing: .06em; }
-.marca__nome { font-weight: 500; }
+.marca { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--tinta); font-family: var(--serifa); font-size: 1.35rem; }
+.marca img { height: 46px; width: auto; }
+.marca__nome { font-weight: 600; letter-spacing: .02em; }
 .menu { display: flex; align-items: center; gap: 1.6rem; }
 .menu a:not(.btn) { color: var(--tinta); text-decoration: none; font-weight: 600; font-size: .98rem; }
 .menu a:not(.btn):hover, .menu a[aria-current="page"] { color: var(--vinho); }
@@ -70,7 +70,6 @@ p { margin: 0 0 1em; }
     padding: 1.2rem 1.25rem 1.6rem; gap: 1rem; border-bottom: 1px solid var(--linha); display: none;
   }
   .menu.aberto { display: flex; }
-  .marca__nome { display: none; }
 }
 
 /* seções */
@@ -88,11 +87,11 @@ p { margin: 0 0 1em; }
 .hero__inner { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center; }
 .hero__sub { font-size: 1.2rem; max-width: 560px; }
 .hero__acoes { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.6rem; }
-.hero__foto img { border-radius: 200px 200px var(--raio) var(--raio); box-shadow: var(--sombra); aspect-ratio: 4/5; object-fit: cover; width: 100%; max-width: 420px; margin-left: auto; border: 6px solid #fff; }
+.hero__foto img { object-position: center top; border-radius: 200px 200px var(--raio) var(--raio); box-shadow: var(--sombra); aspect-ratio: 4/5; object-fit: cover; width: 100%; max-width: 420px; margin-left: auto; border: 6px solid #fff; }
 @media (max-width: 860px) {
   .hero__inner { grid-template-columns: 1fr; }
   .hero__foto { order: -1; }
-  .hero__foto img { max-width: 260px; margin: 0 auto; }
+  .hero__foto img { object-position: center top; max-width: 260px; margin: 0 auto; }
 }
 
 /* áreas */
@@ -149,7 +148,7 @@ p { margin: 0 0 1em; }
 .contato-card:hover { box-shadow: var(--sombra); color: var(--texto); transform: translateY(-3px); }
 
 /* chamada */
-.chamada { background: var(--vinho); color: #f5e9ea; padding: clamp(2.5rem, 6vw, 4rem) 0; }
+.chamada { background: linear-gradient(120deg, var(--vinho-escuro), var(--vinho)); color: #f7ecee; padding: clamp(2.5rem, 6vw, 4rem) 0; }
 .chamada h2 { color: #fff; }
 .chamada__inner { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
 .chamada p { margin: 0; max-width: 560px; }
@@ -162,7 +161,7 @@ p { margin: 0 0 1em; }
 .rodape li { margin-bottom: .4rem; }
 .rodape__grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; }
 .rodape__marca { display: flex; align-items: center; gap: .6rem; font-family: var(--serifa); font-size: 1.3rem; color: #fff; }
-.rodape__marca img { background: #fff; border-radius: 50%; padding: 3px; }
+.rodape__marca img { background: #fffdfc; border-radius: 10px; padding: 4px 6px; height: 44px; width: auto; }
 .rodape__titulo { color: #fff; font-weight: 600; margin-bottom: .6rem; }
 .rodape__aviso { border-top: 1px solid rgba(255, 255, 255, .12); margin-top: 2.5rem; padding-top: 1.2rem; font-size: .85rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .rodape__aviso p { margin: 0; }
