@@ -1,9 +1,11 @@
 ---
 title: "Pensão alimentícia: como funciona a fixação e o cálculo?"
-description: "Existe um percentual fixo de 30%? A pensão acaba aos 18 anos? Entenda como o valor é definido, quando pode ser revisto e o que acontece se não for paga."
-category: "Família"
+description: Existe um percentual fixo de 30%? A pensão acaba aos 18 anos?
+  Entenda como o valor é definido, quando pode ser revisto e o que acontece se
+  não for paga.
+category: Família
 date: 2026-12-02
-draft: true
+draft: false
 ---
 
 Quando um casal se separa, ou quando pai e mãe nunca viveram juntos, uma das primeiras dúvidas é sobre a pensão alimentícia: **quanto deve ser pago? Existe uma tabela? Até quando?**
