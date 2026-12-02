@@ -1,3 +1,10 @@
+/* fontes hospedadas no próprio site (licença SIL OFL, ver /assets/fonts) */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+
 /* KCS | Kayllane Cruz — estilos do site
    PALETA: as cores de destaque (rosa) ficam no bloco "paleta" logo abaixo.
    As cores ficam nas variáveis abaixo: para ajustar à logo, basta trocar aqui. */
@@ -22,6 +29,7 @@
   --texto: #463f41;
   --suave: #76696c;
   --dourado: #c49a3c;      /* dourado da logo */
+  --dourado-texto: #7d5a0f; /* dourado mais escuro, para textos pequenos (leitura) */
   --areia: #f8f2ee;
   --areia-2: #f1e3de;
   --branco: #fffdfc;
@@ -95,7 +103,7 @@ p { margin: 0 0 1em; }
 .secao { padding: clamp(3rem, 7vw, 5.5rem) 0; }
 .secao--clara { background: var(--areia); }
 .secao__cabecalho { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-.sobretitulo { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 600; color: var(--dourado); margin-bottom: .6rem; }
+.sobretitulo { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 600; color: var(--dourado-texto); margin-bottom: .6rem; }
 .pagina-topo { background: var(--areia); padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--linha); }
 .pagina-topo p { max-width: 640px; }
 .meta { color: var(--suave); font-size: .92rem; }
@@ -203,6 +211,7 @@ html[data-tema="escuro"] {
   --superficie: #231e1f;
   --topo-fundo: rgba(24, 20, 21, .94);
   --rodape-fundo: #110e0f;
+  --dourado-texto: var(--dourado);
   --sombra: 0 10px 30px rgba(0, 0, 0, .35);
   color-scheme: dark;
 }

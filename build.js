@@ -113,7 +113,11 @@ const whatsLink = (msg) => site.whatsapp
 const assinatura = () => site.oab ? `${esc(site.nome)} · OAB/${esc(site.oab)}` : esc(site.nome);
 
 function layout({ title, description, pathName, body, type = 'website', image, extraHead = '', active = '' }) {
-  const fullTitle = title ? `${title} | ${site.titulo_site}` : site.titulo_site;
+  // O Google corta títulos com mais de ~60 caracteres: o nome do site só entra se couber.
+  const fullTitle = !title ? site.titulo_site
+    : `${title} | ${site.titulo_site}`.length <= 60 ? `${title} | ${site.titulo_site}`
+    : site.marca && `${title} | ${site.marca}`.length <= 60 ? `${title} | ${site.marca}`
+    : title;
   const canonical = `${site.url}${pathName}`;
   const ogImage = image ? (image.startsWith('http') ? image : site.url + image) : `${site.url}/assets/img/og-kcs.png`;
   const nav = [
@@ -143,9 +147,8 @@ function layout({ title, description, pathName, body, type = 'website', image, e
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#95585f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem('tema');if(!t){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}document.documentElement.setAttribute('data-tema',t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/css/style.css">
 <link rel="alternate" type="application/rss+xml" title="${esc(site.titulo_site)}" href="/feed.xml">
@@ -420,10 +423,14 @@ for (const p of posts) {
     headline: p.title,
     description: p.description,
     datePublished: p.date.toISOString(),
-    author: { '@type': 'Person', name: site.nome },
-    publisher: { '@type': 'Organization', name: site.titulo_site },
+    dateModified: p.date.toISOString(),
+    inLanguage: 'pt-BR',
+    articleSection: p.category,
+    author: { '@type': 'Person', name: site.nome, url: `${site.url}/sobre/` },
+    publisher: { '@type': 'Organization', name: site.titulo_site, url: site.url, logo: { '@type': 'ImageObject', url: site.url + site.logo } },
     mainEntityOfPage: site.url + p.url,
-    ...(p.thumbnail ? { image: site.url + p.thumbnail } : {}),
+    // Sem capa, usa a imagem padrão da marca (o Google pede uma imagem em cada artigo).
+    image: p.thumbnail ? (p.thumbnail.startsWith('http') ? p.thumbnail : site.url + p.thumbnail) : `${site.url}/assets/img/og-kcs.png`,
   };
   write(`blog/${p.slug}/index.html`, layout({
     title: p.title,
@@ -514,7 +521,7 @@ write('politica-de-privacidade/index.html', layout({
 <h2>Para que os dados são usados</h2>
 <p>Os dados recebidos são usados apenas para responder ao seu contato. Eles não são vendidos nem compartilhados com terceiros para fins comerciais.</p>
 <h2>Dados técnicos</h2>
-<p>A hospedagem do site pode registrar dados técnicos de acesso (como endereço IP e tipo de navegador) para segurança e funcionamento. O site utiliza fontes do Google Fonts, cujo carregamento envolve uma conexão com os servidores do Google.</p>
+<p>A hospedagem do site pode registrar dados técnicos de acesso (como endereço IP e tipo de navegador) para segurança e funcionamento. As fontes de letra ficam hospedadas no próprio site, sem conexão com serviços externos.</p>
 <h2>Seus direitos</h2>
 <p>Você pode pedir a confirmação, o acesso, a correção ou a exclusão dos seus dados a qualquer momento${site.email ? ` pelo e-mail <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : ' pelos canais da página de contato'}.</p>
 </div></section>
@@ -534,12 +541,18 @@ write('404.html', layout({
 }).replace('<head>', '<head>\n<meta name="robots" content="noindex">'));
 
 // sitemap, robots e feed
-const urls = ['/', '/sobre/', '/blog/', '/contato/', '/politica-de-privacidade/',
-  ...categorias.map((c) => `/blog/categoria/${c.slug}/`),
-  ...posts.map((p) => p.url)];
+// Data de atualização: a do artigo; nas listas, a do artigo mais recente que aparece nelas.
+const maisRecente = (lista) => (lista.length ? dataISO(lista[0].date) : null);
+const urls = [
+  ['/', maisRecente(posts)],
+  ['/sobre/'], ['/contato/'], ['/politica-de-privacidade/'],
+  ['/blog/', maisRecente(posts)],
+  ...categorias.map((c) => [`/blog/categoria/${c.slug}/`, maisRecente(posts.filter((p) => p.categorySlug === c.slug))]),
+  ...posts.map((p) => [p.url, dataISO(p.date)]),
+];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join('\n')}
+${urls.map(([u, d]) => `  <url><loc>${site.url}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${site.url}/sitemap.xml\n`);
