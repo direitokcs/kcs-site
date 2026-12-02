@@ -46,6 +46,12 @@ collections:
         date_format: "YYYY-MM-DD"
         time_format: false
         picker_utc: true
+      - label: "Rascunho (não aparece no site)"
+        name: "draft"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "Enquanto estiver ligado, o artigo fica guardado mas não aparece no site. Desligue e salve para publicar."
       - label: "Imagem de capa"
         name: "thumbnail"
         widget: "image"
