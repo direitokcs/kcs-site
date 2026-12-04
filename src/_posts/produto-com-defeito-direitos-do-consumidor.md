@@ -1,9 +1,9 @@
 ---
 title: "Produto com defeito: quais são os direitos do consumidor?"
-description: "Comprou algo que veio com problema ou parou de funcionar? Entenda os prazos para reclamar, o prazo de 30 dias para o conserto e as opções que o Código de Defesa do Consumidor garante."
+description: "Produto com defeito? Entenda o prazo para reclamar, os 30 dias para o conserto e quando pedir troca ou dinheiro de volta, segundo o CDC."
 category: "Consumidor"
-date: 2026-12-02
-draft: true
+date: 2026-12-03
+draft: false
 ---
 
 Uma geladeira que para de gelar em poucas semanas, um celular que desliga sozinho, um tênis que descola na primeira semana de uso. Situações assim são muito comuns, e a dúvida que vem logo em seguida também: **e agora, o que eu posso exigir da loja?**
