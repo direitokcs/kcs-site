@@ -3,7 +3,7 @@ title: "Auxílio-acidente: quem tem direito e quanto se recebe?"
 description: "Auxílio-acidente: quem tem direito, quanto se recebe, se dá para continuar trabalhando e como pedir ao INSS. Entenda as regras de forma simples."
 category: "Previdenciário"
 date: 2026-12-22
-draft: true
+draft: false
 ---
 
 Imagine alguém que quebrou o tornozelo numa queda de moto no fim de semana. Ficou afastado, recebeu o benefício do INSS por alguns meses e voltou ao trabalho. Só que o pé nunca mais ficou igual: dói depois de muito tempo em pé e a pessoa já não consegue fazer o serviço com a mesma facilidade. Será que existe algum direito nesse caso?
