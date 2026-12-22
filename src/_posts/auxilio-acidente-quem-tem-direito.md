@@ -56,7 +56,7 @@ As regras de cálculo dos benefícios mudaram com a Reforma da Previdência (Eme
 
 ## 5. Dá para trabalhar e receber o auxílio-acidente ao mesmo tempo?
 
-Dá, e essa é justamente a ideia do benefício. A lei diz que o auxílio-acidente é pago independentemente de qualquer remuneração. A pessoa pode continuar no mesmo emprego, trocar de emprego ou receber outro benefício do INSS, **com exceção da aposentadoria**.
+Dá, e essa é justamente a ideia do benefício. A lei diz que o auxílio-acidente é pago independentemente de qualquer remuneração. A pessoa pode continuar no mesmo emprego ou trocar de emprego. O que não dá é receber junto com a **aposentadoria**.
 
 ### Exemplo prático
 
@@ -79,10 +79,9 @@ Por outro lado, os valores recebidos de auxílio-acidente entram no cálculo da 
 
 ## 7. Como pedir o auxílio-acidente ao INSS?
 
-Muitas vezes o próprio INSS concede o benefício quando a perícia, ao encerrar o auxílio por incapacidade temporária, identifica a sequela. Mas isso nem sempre acontece. Se não foi concedido, a pessoa pode fazer o pedido:
+Quando a pessoa já recebia o auxílio por incapacidade temporária e a perícia constata a sequela definitiva, o próprio INSS pode passar a pagar o auxílio-acidente quando o primeiro benefício termina. Mas isso nem sempre acontece.
 
-- pelo site ou aplicativo **Meu INSS**;
-- pela **Central 135** (ligação gratuita de telefone fixo).
+Se não foi concedido, o pedido é feito pela **Central 135**. A ligação é gratuita de telefone fixo e, de celular, custa o mesmo que uma ligação local. Depois, dá para acompanhar a resposta pelo site ou aplicativo **Meu INSS**.
 
 O serviço é gratuito. Os documentos básicos são: documento de identificação com foto, CPF e os documentos médicos que mostram a sequela (laudos, exames, relatórios, atestados). Também ajudam documentos sobre o acidente, como boletim de ocorrência, ficha de atendimento no hospital ou CAT (Comunicação de Acidente de Trabalho), quando houver.
 
@@ -97,18 +96,19 @@ Se você está começando agora a entender os benefícios do INSS, pode ser úti
 - A sequela não precisa ser grave: basta reduzir a capacidade para o trabalho habitual.
 - O valor é de 50% do salário de benefício e pode ser menor que o salário mínimo.
 - Dá para trabalhar e receber ao mesmo tempo, mas o benefício acaba quando a pessoa se aposenta.
-- O pedido é feito pelo Meu INSS ou pelo 135, com perícia médica.
+- O pedido é feito pela Central 135, com perícia médica, e o andamento pode ser acompanhado no Meu INSS.
 
 ## Quando uma orientação individualizada pode ajudar?
 
 Cada caso tem detalhes que mudam o resultado: a categoria de segurado na data do acidente, o período de graça, a forma como a sequela foi registrada nos laudos e a função que a pessoa exercia. Se o benefício foi negado, se o INSS não concedeu de forma automática quando deveria, ou se há dúvida sobre a data de início, uma análise do caso concreto pode ajudar a entender as opções.
 
-Antes de tudo, é possível buscar informações gratuitas na **Central 135** e no **Meu INSS**. Quem não tem condições de pagar por um atendimento particular pode procurar a **Defensoria Pública da União**, que atua em causas contra o INSS.
+Antes de tudo, é possível buscar informações gratuitas na **Central 135** e no **Meu INSS**. Quem não tem condições de pagar por um atendimento particular pode procurar a **Defensoria Pública**.
 
 ## Fontes oficiais para consulta
 
 - [Lei 8.213/1991 – Planos de Benefícios da Previdência Social (art. 18, art. 26 e art. 86)](https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm)
 - [Gov.br – Solicitar auxílio-acidente](https://www.gov.br/pt-br/servicos/solicitar-auxilio-acidente)
+- [INSS – Auxílio-acidente](https://www.gov.br/inss/pt-br/direitos-e-deveres/beneficios-por-incapacidade/auxilio-acidente)
 - [STJ – Recursos repetitivos (Temas 416 e 862)](https://processo.stj.jus.br/repetitivos/temas_repetitivos/)
 - [STJ – Súmulas (Súmula 507)](https://scon.stj.jus.br/SCON/sumstj/)
 - [Emenda Constitucional 103/2019 – Reforma da Previdência](https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm)
