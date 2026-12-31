@@ -3,6 +3,7 @@ title: "BPC/LOAS: quem tem direito ao benefício e quais são os requisitos?"
 description: "Entenda quem pode receber o Benefício de Prestação Continuada, como funciona o cálculo da renda familiar e o que fazer se o pedido for negado."
 category: "Previdenciário"
 date: 2026-12-01
+thumbnail: /assets/uploads/capa-bpc-loas.png
 ---
 
 Você sabia que uma pessoa pode receber um benefício mensal pago pelo INSS mesmo sem nunca ter contribuído para a Previdência Social?

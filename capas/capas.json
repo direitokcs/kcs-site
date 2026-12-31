@@ -1,0 +1,12 @@
+[
+  { "arquivo": "auxilio-acidente", "titulo": "Auxílio-acidente", "linhas": ["Quem tem direito e", "quanto se recebe?"], "cor": "rosa",
+    "icone": "<circle cx='100' cy='42' r='27'/><path d='M42 176v-46c0-30 22-48 58-48s58 18 58 48v46'/><path d='M122 84L70 128M122 84v44'/><path d='M158 128H76a13 13 0 0 0 0 26h82'/>" },
+  { "arquivo": "produto-com-defeito", "titulo": "Produto com defeito", "linhas": ["Quais são os direitos", "do consumidor?"], "cor": "preto",
+    "icone": "<rect x='52' y='12' width='96' height='172' rx='15'/><path d='M88 28h24'/><path d='M148 62l-34 20 12 24-36 14 8 26-46 14M114 82L88 66M90 120l-20-12M126 106l22 10'/>" },
+  { "arquivo": "pensao-alimenticia", "titulo": "Pensão alimentícia", "linhas": ["Como funciona a fixação", "e o cálculo?"], "cor": "rosa-claro",
+    "icone": "<circle cx='70' cy='38' r='23'/><path d='M34 178v-66c0-24 14-38 36-38s33 12 37 32l7 26'/><circle cx='146' cy='92' r='17'/><path d='M118 178v-32c0-17 11-26 28-26s28 11 28 29v29'/><path d='M104 128v50'/>" },
+  { "arquivo": "bpc-loas", "titulo": "BPC/LOAS", "linhas": ["Quem tem direito e quais", "são os requisitos?"], "cor": "creme",
+    "icone": "<path d='M100 92C78 74 62 60 62 42c0-13 9-22 20-22 8 0 14 4 18 11 4-7 10-11 18-11 11 0 20 9 20 22 0 18-16 32-38 50z'/><path d='M16 124h26v56H16zM42 132h32c14 0 20 6 26 14h24a10 10 0 0 1 0 20H90M42 172c20 0 34 10 58 10 26 0 50-18 78-42a10 10 0 0 0-14-14l-32 22'/>" },
+  { "arquivo": "cobranca-indevida", "titulo": "Cobrança indevida", "linhas": ["Quando a devolução", "é em dobro?"], "cor": "rosa",
+    "icone": "<path d='M48 14h104v168l-17-13-17 13-18-13-18 13-17-13-17 13z'/><path d='M72 48h56M72 74h32'/><path d='M84 104l32 32M116 104l-32 32'/>" }
+]

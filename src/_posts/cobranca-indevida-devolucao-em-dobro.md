@@ -3,6 +3,7 @@ title: "Cobrança indevida: quando a devolução é em dobro?"
 description: "Cobrança indevida dá direito à devolução em dobro? Veja quando o valor volta em dobro, o que mudou no STJ e como pedir o dinheiro de volta."
 category: "Consumidor"
 date: 2027-01-05
+thumbnail: /assets/uploads/capa-cobranca-indevida.png
 draft: true
 ---
 
