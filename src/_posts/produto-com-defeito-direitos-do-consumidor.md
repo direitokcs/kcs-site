@@ -3,6 +3,7 @@ title: "Produto com defeito: quais são os direitos do consumidor?"
 description: "Produto com defeito? Entenda o prazo para reclamar, os 30 dias para o conserto e quando pedir troca ou dinheiro de volta, segundo o CDC."
 category: "Consumidor"
 date: 2026-12-03
+thumbnail: /assets/uploads/capa-produto-com-defeito.png
 draft: false
 ---
 

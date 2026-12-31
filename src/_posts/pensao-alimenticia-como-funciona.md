@@ -5,6 +5,7 @@ description: Existe um percentual fixo de 30%? A pensão acaba aos 18 anos?
   não for paga.
 category: Família
 date: 2026-12-02
+thumbnail: /assets/uploads/capa-pensao-alimenticia.png
 draft: false
 ---
 
